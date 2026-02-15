@@ -1,0 +1,14 @@
+# Default configuration for AWQ HuggingFace Model Export
+#
+# Quantization parameters (must match the AWQ quantization settings used)
+quantization:
+  bits: 4                    # Quantization bit width (typically 4)
+  group_size: 128            # Quantization group size (typically 128)
+  zero_point: true           # Whether asymmetric quantization was used
+  backend: "llm-awq"        # Quantization backend identifier
+  version: "gemv"            # GEMM kernel variant
+
+# Upload settings
+upload:
+  weights_filename: "pytorch_model.bin"   # Filename for weights in Hub repo
+  repo_type: "model"                       # HuggingFace Hub repo type
